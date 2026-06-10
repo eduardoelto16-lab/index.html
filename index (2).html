@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Du Autopeças</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+:root{
+--amarelo:#ffd000;
+--preto:#111;
+--branco:#fff;
+--cinza:#f5f5f5;
+}
+
+body{
+background:var(--cinza);
+color:#222;
+}
+
+header{
+background:#111;
+color:#fff;
+padding:20px;
+position:relative;
+overflow:hidden;
+}
+
+header::before{
+content:"⚙";
+position:absolute;
+font-size:350px;
+color:rgba(255,208,0,.08);
+right:-40px;
+top:-100px;
+pointer-events:none;
+}
+
+.topo{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:2rem;
+font-weight:bold;
+color:var(--amarelo);
+cursor:pointer;
+user-select:none;
+}
+
+.contato{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.contato a{
+text-decoration:none;
+color:white;
+font-size:.95rem;
+}
+
+.banner{
+background:
+linear-gradient(rgba(0,0,0,.7),
+rgba(0,0,0,.7)),
+url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc');
+background-size:cover;
+background-position:center;
+padding:90px 20px;
+text-align:center;
+color:white;
+}
+
+.banner h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.banner p{
+font-size:1.2rem;
+margin-bottom:25px;
+}
+
+.btn{
+background:var(--amarelo);
+color:black;
+padding:14px 25px;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+display:inline-block;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.localizacao{
+background:white;
+padding:25px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.localizacao h2{
+margin-bottom:10px;
+}
+
+.filtros{
+max-width:1200px;
+margin:30px auto;
+display:flex;
+gap:15px;
+padding:0 15px;
+flex-wrap:wrap;
+}
+
+.filtros input,
+.filtros select{
+flex:1;
+min-width:200px;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.produtos{
+max-width:1200px;
+margin:auto;
+padding:20px;
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-body{
+padding:15px;
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.preco{
+font-size:1.4rem;
+font-weight:bold;
+color:#0a8f3d;
+margin:10px 0;
+}
+
+.estoque{
+font-size:.9rem;
+color:#666;
+}
+
+.categoria{
+display:inline-block;
+background:#eee;
+padding:5px 10px;
+border-radius:20px;
+font-size:.8rem;
+margin-top:10px;
+}
+
+.admin-modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:15px;
+}
+
+.modal-box{
+background:white;
+width:100%;
+max-width:500px;
+padding:25px;
+border-radius:15px;
+}
+
+.modal-box h2{
+margin-bottom:15px;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.painel-admin{
+display:none;
+background:white;
+padding:20px;
+max-width:1200px;
+margin:30px auto;
+border-radius:15px;
+box-shadow:0 3px 15px rgba(0,0,0,.1);
+}
+
+.lista-admin{
+margin-top:20px;
+}
+
+.item-admin{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+border-bottom:1px solid #eee;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.acoes{
+display:flex;
+gap:10px;
+}
+
+.editar{
+background:#0b74ff;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.excluir{
+background:#e53935;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25d366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:28px;
+text-decoration:none;
+box-shadow:0 4px 15px rgba(0,0,0,.3);
+z-index:999;
+}
+
+.olx{
+background:#6a0dad;
+color:white;
+padding:12px 20px;
+border-radius:8px;
+text-decoration:none;
+display:inline-block;
+margin-top:15px;
+}
+
+footer{
+background:#111;
+color:white;
+padding:30px;
+margin-top:40px;
+text-align:center;
+}
+
+@media(max-width:768px){
+
+.banner h1{
+font-size:2rem;
+}
+
+.logo{
+font-size:1.5rem;
+}
+
+.topo{
+justify-content:center;
+gap:15px;
+text-align:center;
+}
+
+.card img{
+height:180px;
+}
+
+}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="topo">
+
+        <div class="logo" id="logoDu">
+            DU AUTOPEÇAS
+        </div>
+
+        <div class="contato">
+            <a href="#">
+                <i class="fa-solid fa-phone"></i>
+                Telefone
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<section class="banner">
+
+    <h1>DU AUTOPEÇAS</h1>
+
+    <p>
+        Qualidade, confiança e as melhores peças para seu veículo.
+    </p>
+
+    <a href="#catalogo" class="btn">
+        Ver Produtos
+    </a>
+
+</section>
+
+<section class="localizacao">
+
+    <h2>
+        <i class="fa-solid fa-location-dot"></i>
+        Nossa Localização
+    </h2>
+
+    <p>
+        Vila Morumbi, Campo Grande - MS
+    </p>
+
+    <p id="enderecoNumero">
+        Nº 000
+    </p>
+
+    <a class="olx" href="#" target="_blank">
+        Ver Loja na OLX
+    </a>
+
+</section>
+
+<section class="filtros">
+
+    <input
+        type="text"
+        id="pesquisa"
+        placeholder="Pesquisar produto..."
+    >
+
+    <select id="filtroCategoria">
+
+        <option value="">
+            Todas Categorias
+        </option>
+
+    </select>
+
+</section>
+
+<section
+id="catalogo"
+class="produtos">
+
+</section>
+
+<section
+id="painelAdmin"
+class="painel-admin">
+
+    <h2>
+        Painel Administrativo
+    </h2>
+
+    <br>
+
+    <input
+        type="text"
+        id="nomeProduto"
+        placeholder="Nome do Produto"
+    >
+
+    <textarea
+        id="descricaoProduto"
+        placeholder="Descrição"
+    ></textarea>
+
+    <input
+        type="number"
+        id="valorProduto"
+        placeholder="Valor"
+    >
+
+    <input
+        type="number"
+        id="estoqueProduto"
+        placeholder="Quantidade em Estoque"
+    >
+
+    <input
+        type="text"
+        id="categoriaProduto"
+        placeholder="Categoria"
+    >
+
+    <input
+        type="file"
+        id="imagemProduto"
+        accept="image/*"
+    >
+
+    <button
+        class="btn"
+        onclick="salvarProduto()">
+        Salvar Produto
+    </button>
+
+    <div
+        id="listaAdmin"
+        class="lista-admin">
+    </div>
+
+</section>
+
+<div
+id="loginModal"
+class="admin-modal">
+
+    <div class="modal-box">
+
+        <h2>
+            Área Administrativa
+        </h2>
+
+        <input
+            type="text"
+            id="usuario"
+            placeholder="Usuário"
+        >
+
+        <input
+            type="password"
+            id="senha"
+            placeholder="Senha"
+        >
+
+        <button
+            class="btn"
+            onclick="loginAdmin()">
+            Entrar
+        </button>
+
+    </div>
+
+</div>
+
+<a
+class="whatsapp"
+href="#"
+target="_blank">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<footer>
+
+    <h3>
+        Du Autopeças
+    </h3>
+
+    <br>
+
+    <p>
+        Vila Morumbi - Campo Grande/MS
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Todos os direitos reservados.
+    </p>
+
+</footer>
+
+<script>
+let produtos =
+JSON.parse(
+localStorage.getItem("produtos")
+) || [];
+
+let contadorCliques = 0;
+
+const logo =
+document.getElementById("logoDu");
+
+logo.addEventListener("click", () => {
+
+contadorCliques++;
+
+if(contadorCliques >= 3){
+
+document.getElementById(
+"loginModal"
+).style.display = "flex";
+
+contadorCliques = 0;
+
+}
+
+setTimeout(()=>{
+contadorCliques = 0;
+},1500);
+
+});
+
+function loginAdmin(){
+
+const usuario =
+document.getElementById(
+"usuario"
+).value;
+
+const senha =
+document.getElementById(
+"senha"
+).value;
+
+if(
+usuario === "Dupecas"
+&&
+senha === "Dupecas"
+){
+
+document.getElementById(
+"loginModal"
+).style.display = "none";
+
+document.getElementById(
+"painelAdmin"
+).style.display = "block";
+
+atualizarListaAdmin();
+
+}else{
+
+alert("Login inválido");
+
+}
+
+}
+
+function salvarLocal(){
+
+localStorage.setItem(
+"produtos",
+JSON.stringify(produtos)
+);
+
+}
+
+function salvarProduto(){
+
+const nome =
+document.getElementById(
+"nomeProduto"
+).value;
+
+const descricao =
+document.getElementById(
+"descricaoProduto"
+).value;
+
+const valor =
+document.getElementById(
+"valorProduto"
+).value;
+
+const estoque =
+document.getElementById(
+"estoqueProduto"
+).value;
+
+const categoria =
+document.getElementById(
+"categoriaProduto"
+).value;
+
+const imagem =
+document.getElementById(
+"imagemProduto"
+).files[0];
+
+if(!imagem){
+
+alert("Selecione uma imagem");
+
+return;
+
+}
+
+const reader =
+new FileReader();
+
+reader.onload = function(e){
+
+produtos.push({
+
+id:Date.now(),
+
+nome,
+
+descricao,
+
+valor,
+
+estoque,
+
+categoria,
+
+imagem:e.target.result
+
+});
+
+salvarLocal();
+
+renderizarProdutos();
+
+atualizarListaAdmin();
+
+};
+
+reader.readAsDataURL(imagem);
+
+}
+function renderizarProdutos(){
+
+const catalogo =
+document.getElementById(
+"catalogo"
+);
+
+catalogo.innerHTML = "";
+
+produtos.forEach(produto=>{
+
+catalogo.innerHTML += `
+
+<div class="card">
+
+<img src="${produto.imagem}">
+
+<div class="card-body">
+
+<h3>${produto.nome}</h3>
+
+<p>${produto.descricao}</p>
+
+<div class="preco">
+R$ ${produto.valor}
+</div>
+
+<div class="estoque">
+Estoque: ${produto.estoque}
+</div>
+
+<div class="categoria">
+${produto.categoria}
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+atualizarCategorias();
+
+}
+
+function excluirProduto(id){
+
+produtos =
+produtos.filter(
+p => p.id !== id
+);
+
+salvarLocal();
+
+renderizarProdutos();
+
+atualizarListaAdmin();
+
+}
+
+function atualizarListaAdmin(){
+
+const lista =
+document.getElementById(
+"listaAdmin"
+);
+
+lista.innerHTML = "";
+
+produtos.forEach(produto=>{
+
+lista.innerHTML += `
+
+<div class="item-admin">
+
+<div>
+
+<strong>${produto.nome}</strong>
+
+</div>
+
+<div class="acoes">
+
+<button
+class="excluir"
+onclick="excluirProduto(${produto.id})">
+
+Excluir
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function atualizarCategorias(){
+
+const filtro =
+document.getElementById(
+"filtroCategoria"
+);
+
+const categorias =
+[...new Set(
+produtos.map(
+p => p.categoria
+)
+)];
+
+filtro.innerHTML =
+'<option value="">Todas Categorias</option>';
+
+categorias.forEach(cat=>{
+
+filtro.innerHTML += `
+<option value="${cat}">
+${cat}
+</option>
+`;
+
+});
+
+}
+
+document
+.getElementById("pesquisa")
+.addEventListener(
+"input",
+filtrarProdutos
+);
+
+document
+.getElementById("filtroCategoria")
+.addEventListener(
+"change",
+filtrarProdutos
+);
+
+function filtrarProdutos(){
+
+const texto =
+document.getElementById(
+"pesquisa"
+).value.toLowerCase();
+
+const categoria =
+document.getElementById(
+"filtroCategoria"
+).value;
+
+const catalogo =
+document.getElementById(
+"catalogo"
+);
+
+catalogo.innerHTML = "";
+
+produtos
+.filter(produto => {
+
+const nomeMatch =
+produto.nome
+.toLowerCase()
+.includes(texto);
+
+const categoriaMatch =
+categoria === ""
+||
+produto.categoria === categoria;
+
+return nomeMatch
+&& categoriaMatch;
+
+})
+.forEach(produto=>{
+
+catalogo.innerHTML += `
+
+<div class="card">
+
+<img src="${produto.imagem}">
+
+<div class="card-body">
+
+<h3>${produto.nome}</h3>
+
+<p>${produto.descricao}</p>
+
+<div class="preco">
+R$ ${produto.valor}
+</div>
+
+<div class="estoque">
+Estoque: ${produto.estoque}
+</div>
+
+<div class="categoria">
+${produto.categoria}
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+renderizarProdutos();
+</script>
+
+</body>
+</html>
